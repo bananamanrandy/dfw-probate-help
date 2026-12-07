@@ -1,0 +1,27 @@
+---
+import { estateSalePublic } from "../../site.config.mjs";
+
+const sale = estateSalePublic();
+---
+
+{
+  sale && (
+    <p>
+      The family's estate sale company is{" "}
+      {sale.url ? (
+        <a href={sale.url} rel="noopener">
+          {sale.name}
+        </a>
+      ) : (
+        sale.name
+      )}
+      {sale.phone ? (
+        <>
+          {" "}
+          (<a href={`tel:${sale.phone.replace(/[^\d+]/g, "")}`}>{sale.phone}</a>)
+        </>
+      ) : null}
+      .
+    </p>
+  )
+}

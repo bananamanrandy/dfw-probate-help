@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import Sources from "../components/Sources.astro";
+import TeamCard from "../components/TeamCard.astro";
+import TalkToUs from "../components/TalkToUs.astro";
+import { formatDate } from "../lib/format";
+import { siteConfig } from "../../site.config.mjs";
+
+const verified = new Date("2026-12-07T00:00:00Z");
+const description =
+  "Who publishes DFW Probate Help: Elisa Dees, a Texas REALTOR with BK Real Estate TX, and Josh Dees of North Texas Homebuyers.";
+---
+
+<Base title="About" description={description}>
+  <article class="prose">
+    <p class="kicker">About</p>
+    <h1>Who this is for</h1>
+    <p class="verified">Last verified <time datetime="2026-12-07">{formatDate(verified)}</time></p>
+    <p>
+      {siteConfig.name} is a set of plain notes for families in Dallas–Fort Worth who inherited a house. The guides describe what the Texas Estates Code and the local clerk pages say. They are not a substitute for a probate attorney, and reading them does not hire anyone.
+    </p>
+    <p>
+      If a fee, a deadline, or a court rule is not on the page we cite, we leave it out. We do not estimate a "typical" cost, and we do not rank lawyers, title companies, or cleanout crews.
+    </p>
+    <TeamCard />
+    <p>
+      {siteConfig.team.elisa.name} lists houses through {siteConfig.brokerageName}. {siteConfig.team.josh.name} buys houses through {siteConfig.team.josh.company}. Those are different jobs. Only {siteConfig.team.elisa.name} is a licensed real estate agent.
+    </p>
+    <p>
+      The <a href={`${import.meta.env.BASE_URL}terms/`}>terms</a> say the same thing in full. The footer of every page links to the Texas Real Estate Commission notices.
+    </p>
+    <TalkToUs />
+    <Sources />
+  </article>
+</Base>

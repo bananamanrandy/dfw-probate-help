@@ -1,0 +1,65 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Sources from "../components/Sources.astro";
+import TeamCard from "../components/TeamCard.astro";
+import TalkToUs from "../components/TalkToUs.astro";
+import { categories } from "../data/categories";
+import { formatDate } from "../lib/format";
+import { siteConfig } from "../../site.config.mjs";
+
+const guides = (await getCollection("guides", ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.title.localeCompare(b.data.title),
+);
+const base = import.meta.env.BASE_URL;
+const verified = new Date("2026-12-07T00:00:00Z");
+
+const description =
+  "Plain-English guides for Dallas-Fort Worth families who inherited a house, and a local family you can talk with when you are ready.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteConfig.name,
+    url: new URL(base, Astro.site).href,
+    description,
+  },
+];
+---
+
+<Base title={siteConfig.name} description={description} jsonLd={jsonLd}>
+  <article class="prose">
+    <p class="kicker">Dallas–Fort Worth</p>
+    <h1>A house was left to you. You do not have to sort it out today.</h1>
+    <p class="deck">
+      These notes are for families in Dallas, Collin, Tarrant, and Denton counties after a death, when a house is part of what was left. Each guide cites the statute or the county page the fact came from. If a number is not on that page, it is not on this one.
+    </p>
+    <p class="verified">Last verified <time datetime="2026-12-07">{formatDate(verified)}</time></p>
+    <p>
+      This is general information, not legal advice. Talk to a Texas probate attorney about your situation. When you want to talk about the house itself, the family team below can list it or buy it as-is. There is no pressure to do either.
+    </p>
+
+    <h2>Guides</h2>
+    <ul class="card-list">
+      {
+        guides.map((guide) => (
+          <li>
+            <a href={`${base}guides/${guide.id}/`}>
+              <strong>{guide.data.title}</strong>
+              <span>
+                {categories.find((category) => category.slug === guide.data.category)?.name}
+                {" · "}
+                Verified {formatDate(guide.data.lastVerified)}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <TeamCard />
+    <TalkToUs />
+    <Sources />
+  </article>
+</Base>

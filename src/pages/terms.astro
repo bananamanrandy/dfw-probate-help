@@ -1,0 +1,38 @@
+---
+import Base from "../layouts/Base.astro";
+import Sources from "../components/Sources.astro";
+import { formatDate } from "../lib/format";
+import { siteConfig } from "../../site.config.mjs";
+
+const verified = new Date("2026-12-07T00:00:00Z");
+const { team } = siteConfig;
+const description =
+  "Terms for DFW Probate Help. The notes are general information, not legal advice, and they do not hire an agent or a buyer.";
+---
+
+<Base title="Terms" description={description}>
+  <article class="prose">
+    <p class="kicker">Terms</p>
+    <h1>Terms and disclaimer</h1>
+    <p class="verified">Last verified <time datetime="2026-12-07">{formatDate(verified)}</time></p>
+    <p>
+      <strong>This is general information, not legal advice.</strong> Talk to a Texas probate attorney about your situation. This site is not a law firm and not a government office. Nothing here creates a client relationship.
+    </p>
+    <p>
+      {team.elisa.name} is a licensed Texas REALTOR with {siteConfig.brokerageName}. A listing happens only if you and that brokerage agree to one, in writing. Reading this site, or sending an email, does not make {team.elisa.name} your agent.
+    </p>
+    <p>
+      {team.josh.name} works with {team.josh.company}. He is not a licensed real estate agent. He does not give legal or brokerage advice. A sale to him happens only if you and he agree to one. He may also introduce you to other local people. Those people speak for themselves.
+    </p>
+    <p>
+      The notes describe public pages as of the "last verified" date on each guide. Statutes, clerk fees, and court procedures change. The clerk who takes the filing, and the attorney you hire, control the case. Confirm a fee with the clerk before you rely on a number printed here.
+    </p>
+    <p>
+      There is no warranty that a page is complete or current. To the extent the law allows, the operator of this site is not liable for decisions you make from it, including a filing or a sale.
+    </p>
+    <p>
+      You may link to these pages. You may not copy a page and present it as a court form or as an official Texas Real Estate Commission document. The Commission forms linked in the footer are the Commission's own documents.
+    </p>
+    <Sources />
+  </article>
+</Base>

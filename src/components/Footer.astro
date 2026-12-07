@@ -1,0 +1,33 @@
+---
+import { siteConfig, iabsUrl } from "../../site.config.mjs";
+
+const base = import.meta.env.BASE_URL;
+const links = [
+  ["About", "/about/"],
+  ["Contact", "/contact/"],
+  ["Privacy", "/privacy/"],
+  ["Terms", "/terms/"],
+];
+const { team } = siteConfig;
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-row">
+      {
+        links.map(([label, path]) => (
+          <a href={`${base}${path.replace(/^\//, "")}`}>{label}</a>
+        ))
+      }
+    </div>
+    <p>
+      {team.elisa.name} is a licensed Texas REALTOR with {siteConfig.brokerageName}. {team.josh.name} is not a licensed real estate agent and does not give legal or brokerage advice.
+    </p>
+    <p>This is general information, not legal advice. Talk to a Texas probate attorney about your situation.</p>
+    <div class="trec-links">
+      <a href={iabsUrl()} rel="noopener">Texas Real Estate Commission Information About Brokerage Services</a>
+      <a href={siteConfig.trec.consumerProtectionNoticeUrl} rel="noopener">Texas Real Estate Commission Consumer Protection Notice</a>
+    </div>
+    <p>Brokerage: {siteConfig.brokerageName}.</p>
+  </div>
+</footer>

@@ -1,0 +1,47 @@
+---
+import { siteConfig, estateSalePublic, leadFormUrl } from "../../site.config.mjs";
+
+const { team } = siteConfig;
+const sale = estateSalePublic();
+const form = leadFormUrl();
+const email = siteConfig.contact.email;
+const subject = encodeURIComponent(siteConfig.name);
+---
+
+<aside class="cta" aria-labelledby="talk-heading">
+  <h2 id="talk-heading">Talk to us when you are ready</h2>
+  <p>
+    There is no clock on this conversation. If you want help with the house itself, {team.elisa.name}, a licensed Texas REALTOR with {team.elisa.company}, can list it. {team.josh.name}, with {team.josh.company}, can buy a house as-is or introduce you to local people he trusts. {team.josh.name} is not a licensed real estate agent. He does not give legal or brokerage advice.
+  </p>
+  {
+    sale && (
+      <p>
+        For the contents, the family's estate sale company is{" "}
+        {sale.url ? (
+          <a href={sale.url} rel="noopener">
+            {sale.name}
+          </a>
+        ) : (
+          sale.name
+        )}
+        {sale.phone ? (
+          <>
+            {" "}
+            (<a href={`tel:${sale.phone.replace(/[^\d+]/g, "")}`}>{sale.phone}</a>)
+          </>
+        ) : null}
+        .
+      </p>
+    )
+  }
+  <p>A probate attorney is the person who advises you on the court filing. We are here for the house, when you want that.</p>
+  {
+    form ? (
+      <iframe src={form} title="Contact form" loading="lazy"></iframe>
+    ) : (
+      <p>
+        <a href={`mailto:${email}?subject=${subject}`}>{email}</a>
+      </p>
+    )
+  }
+</aside>

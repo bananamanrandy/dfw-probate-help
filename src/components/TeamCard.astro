@@ -1,0 +1,41 @@
+---
+import { siteConfig, estateSalePublic } from "../../site.config.mjs";
+
+const { team } = siteConfig;
+const sale = estateSalePublic();
+---
+
+<section class="team" aria-labelledby="team-heading">
+  <h2 id="team-heading">The family team</h2>
+  <div class="team-card">
+    <h3>{team.elisa.name}</h3>
+    <p class="role">{team.elisa.role} · {team.elisa.company}</p>
+    <p>{team.elisa.canDo}</p>
+  </div>
+  <div class="team-card">
+    <h3>{team.josh.name}</h3>
+    <p class="role">{team.josh.role} · {team.josh.company}</p>
+    <p>{team.josh.canDo} {team.josh.name} is not a licensed real estate agent. He does not give legal or brokerage advice.</p>
+  </div>
+  {
+    sale && (
+      <div class="team-card">
+        <h3>{sale.name}</h3>
+        <p class="role">Estate sale company</p>
+        <p>
+          {sale.url && (
+            <a href={sale.url} rel="noopener">
+              {sale.url}
+            </a>
+          )}
+          {sale.phone && (
+            <>
+              {" "}
+              <a href={`tel:${sale.phone.replace(/[^\d+]/g, "")}`}>{sale.phone}</a>
+            </>
+          )}
+        </p>
+      </div>
+    )
+  }
+</section>

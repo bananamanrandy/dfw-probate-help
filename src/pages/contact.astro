@@ -1,0 +1,39 @@
+---
+import Base from "../layouts/Base.astro";
+import Sources from "../components/Sources.astro";
+import { siteConfig, leadFormUrl } from "../../site.config.mjs";
+import { formatDate } from "../lib/format";
+
+const verified = new Date("2026-12-07T00:00:00Z");
+const email = siteConfig.contact.email;
+const form = leadFormUrl();
+const description =
+  "Write DFW Probate Help about an inherited house. The page shows an email link until a form embed is configured.";
+---
+
+<Base title="Contact" description={description}>
+  <article class="prose">
+    <p class="kicker">Contact</p>
+    <h1>Contact</h1>
+    <p class="verified">Last verified <time datetime="2026-12-07">{formatDate(verified)}</time></p>
+    <p>
+      Write when you want to talk about the house. A correction to a cited fact is welcome too. Send the page address and the source that disagrees.
+    </p>
+    <p>
+      {siteConfig.team.elisa.name} is a licensed Texas REALTOR with {siteConfig.brokerageName}. {siteConfig.team.josh.name} is not a licensed agent and does not give legal or brokerage advice. For the court filing, talk to a Texas probate attorney.
+    </p>
+    {
+      form ? (
+        <iframe class="cta" src={form} title="Contact form" loading="lazy" style="width:100%;min-height:28rem;border:1px solid var(--line);background:white;"></iframe>
+      ) : (
+        <>
+          <p>
+            <a href={`mailto:${email}?subject=${encodeURIComponent(siteConfig.name)}`}>{email}</a>
+          </p>
+          <p>This page does not store messages. The email link opens your own mail program.</p>
+        </>
+      )
+    }
+    <Sources />
+  </article>
+</Base>

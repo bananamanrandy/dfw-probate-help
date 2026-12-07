@@ -1,0 +1,43 @@
+---
+import Base from "../layouts/Base.astro";
+import Sources from "../components/Sources.astro";
+import { formatDate } from "../lib/format";
+import { leadFormUrl, siteConfig } from "../../site.config.mjs";
+
+const verified = new Date("2026-12-07T00:00:00Z");
+const form = leadFormUrl();
+const description =
+  "Privacy notes for DFW Probate Help. The site sets no cookies and loads no analytics while that flag is off.";
+---
+
+<Base title="Privacy" description={description}>
+  <article class="prose">
+    <p class="kicker">Privacy</p>
+    <h1>Privacy</h1>
+    <p class="verified">Last verified <time datetime="2026-12-07">{formatDate(verified)}</time></p>
+    <p>
+      This site is static. Pages are files. The site itself does not have accounts or a database.
+    </p>
+    <p>
+      It does not set cookies. Analytics is off. No analytics script is added unless <code>analytics.enabled</code> is true and a measurement id is set in <code>site.config.mjs</code>. If that flag is turned on later, this page should be updated before the change is published.
+    </p>
+    {
+      form ? (
+        <p>
+          The contact page embeds a form from {new URL(form).host}. What you type in that frame is sent to that host, under its own privacy policy, not stored by this site.
+        </p>
+      ) : (
+        <p>
+          The contact page is a mailto link to {siteConfig.contact.email}. The message stays in your email program. It is not submitted to this site. A form embed can be added later in <code>leadFormEmbedUrl</code>. This page should be updated when that happens.
+        </p>
+      )
+    }
+    <p>
+      The site is hosted on GitHub Pages. GitHub receives the usual server logs for requests to the host, under GitHub's own privacy terms. Outbound links leave this site, and the other site has its own policy.
+    </p>
+    <p>
+      Do not email a Social Security number, a bank account, or a full copy of a will. A question about the house, or a correction, only needs the page and enough detail to answer.
+    </p>
+    <Sources />
+  </article>
+</Base>
