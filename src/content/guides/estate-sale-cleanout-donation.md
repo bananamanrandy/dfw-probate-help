@@ -27,7 +27,7 @@ Until a probate attorney tells you who may sell or give property away, leave the
 
 ## An estate sale
 
-An estate sale is a sale of household belongings, often held at the house over a few days, sometimes online. The company prices the items, runs the sale, and pays the person who hired it the proceeds minus the company's charge. What that charge is, and whether it is a percentage or a flat amount, is whatever the contract says. This page has no typical rate to offer.
+An estate sale is a sale of household belongings, held at the house or online. The company prices the items, runs the sale, and pays the person who hired it the proceeds minus the company's charge. What that charge is, and whether it is a percentage or a flat amount, is whatever the contract says. This page has no typical rate to offer.
 
 Questions worth asking before you sign:
 
