@@ -44,7 +44,7 @@ faq:
 
 `legal: true` prints: "This is general information, not legal advice. Talk to a Texas probate attorney about your situation." Set it on every probate or legal guide.
 
-`mentionsEstateSale: true` prints the estate sale company from `site.config.mjs` after the guide, and only when `estateSale.name` is set. Leave the name empty. Do not invent a company name in the markdown.
+`mentionsEstateSale: true` prints the estate sale company from `site.config.mjs` after the guide, and only when `estateSale.name` is set. Do not write a company name in the markdown.
 
 The guide template adds the title, the legal note, the "talk to us" close, the FAQ block, the sources list, breadcrumbs, the canonical URL, Open Graph tags, and Article plus BreadcrumbList JSON-LD. You write the body, not a second `<h1>`.
 
@@ -104,7 +104,7 @@ Do not add `public/CNAME` before the domain exists. It takes the github.io URL o
 - No affiliate links and no `partner:` URLs.
 - No ad slots.
 - No analytics until `analytics.enabled` is true and `measurementId` is a real GA4 id. Update the privacy page before turning that on.
-- No contact form until `leadFormEmbedUrl` is an `https://` URL. Until then, Contact and the end-of-guide note are a mailto link to `contact.email`.
+- No contact form until `leadFormEmbedUrl` is an `https://` URL. Until then, Contact and the end-of-guide note show email, call, and text links from `contact.email` and `contact.phone`.
 - The footer always links to TREC's Consumer Protection Notice and to the Information About Brokerage Services form. `trec.iabsFilledPdfUrl` is the completed PDF. While it is empty, the footer uses `trec.iabsBlankFormUrl`.
 
 ## What not to change for a single page

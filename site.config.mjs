@@ -26,16 +26,18 @@ export const siteConfig = {
   },
   contact: {
     email: "prop.dees@gmail.com",
+    /** Shown as call and text links. Leave empty to hide the phone. */
+    phone: "972-646-0455",
   },
   /**
-   * HighLevel (or other) form embed. Leave empty to show a mailto link.
+   * HighLevel (or other) form embed. Leave empty to show email and phone links.
    * When set, this must be an https URL. The contact page iframes it.
    */
   leadFormEmbedUrl: "",
   brokerageName: "BK Real Estate TX",
   trec: {
-    /** Paste the brokerage's completed IABS PDF URL when you have it. */
-    iabsFilledPdfUrl: "",
+    /** Completed IABS PDF. Blank falls back to TREC's blank form. */
+    iabsFilledPdfUrl: "https://drive.google.com/file/d/1SOxKzdx9vFTFFMjLuEfdmTvc6xboyLiO/view",
     /** Official blank TREC form, used until iabsFilledPdfUrl is set. */
     iabsBlankFormUrl:
       "https://www.trec.texas.gov/sites/default/files/pdf-forms/IABS%201-2.pdf",
@@ -58,13 +60,13 @@ export const siteConfig = {
     },
   },
   /**
-   * Leave name empty until the estate sale company is known.
-   * The site does not render the company until name is set. Do not invent one.
+   * The site does not render the company until name is set.
+   * Do not invent a name in a guide. This block is the only place it is written.
    */
   estateSale: {
-    name: "",
-    url: "",
-    phone: "",
+    name: "Estate Liquidation & Inventory Sales Associates",
+    url: "https://estate-liquidation-site.pages.dev",
+    phone: "972-646-0455",
   },
 };
 
@@ -89,16 +91,41 @@ export function iabsUrl() {
   return filled || siteConfig.trec.iabsBlankFormUrl;
 }
 
+/** tel: and sms: links for a displayed phone number. */
+export function phoneLinks(phone) {
+  const display = String(phone ?? "").trim();
+  const digits = display.replace(/\D/g, "");
+  let e164 = digits;
+  if (digits.length === 10) e164 = `+1${digits}`;
+  else if (digits.length === 11 && digits.startsWith("1")) e164 = `+${digits}`;
+  else if (digits) e164 = `+${digits}`;
+  return {
+    display,
+    tel: `tel:${e164}`,
+    sms: `sms:${e164}`,
+  };
+}
+
+/** Site phone, or null when contact.phone is blank. */
+export function contactPhone() {
+  const phone = siteConfig.contact.phone?.trim() ?? "";
+  if (!phone) return null;
+  return phoneLinks(phone);
+}
+
 /** Estate sale company, or null when the name is still blank. */
 export function estateSalePublic() {
   const name = siteConfig.estateSale.name.trim();
   if (!name) return null;
   const url = siteConfig.estateSale.url.trim();
   const phone = siteConfig.estateSale.phone.trim();
+  const links = phone ? phoneLinks(phone) : null;
   return {
     name,
     url: url.startsWith("https://") || url.startsWith("http://") ? url : "",
     phone,
+    tel: links?.tel ?? "",
+    sms: links?.sms ?? "",
   };
 }
 
