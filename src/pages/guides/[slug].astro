@@ -48,6 +48,34 @@ const jsonLd: Record<string, unknown>[] = [
   },
 ];
 
+const TITLE_LIMIT = 65;
+const brandSuffix = ` · ${siteConfig.name}`;
+
+/** Same meaning, short enough for a document title. The h1 is unchanged. */
+const shortTitles: Record<string, string> = {
+  "The first 30 days after a death, when a Texas house is left behind":
+    "First 30 days after a death, when a Texas house is left behind",
+  "Texas probate paths for a house: five ways the Estates Code describes":
+    "Texas probate paths for a house: five ways Estates Code describes",
+};
+
+/** Document title only. The h1 stays the full guide title. */
+function guideHeadTitle(title: string) {
+  const pageTitle = shortTitles[title] ?? title;
+  if (pageTitle.length + brandSuffix.length <= TITLE_LIMIT) {
+    return { title: pageTitle, siteSuffix: true };
+  }
+  if (pageTitle.length <= TITLE_LIMIT) {
+    return { title: pageTitle, siteSuffix: false };
+  }
+  const slice = pageTitle.slice(0, TITLE_LIMIT);
+  const cut = slice.lastIndexOf(" ");
+  const shortened = (cut > 40 ? slice.slice(0, cut) : slice).replace(/[\s,;:–—-]+$/, "");
+  return { title: shortened, siteSuffix: false };
+}
+
+const head = guideHeadTitle(guide.data.title);
+
 if (guide.data.faq && guide.data.faq.length > 0) {
   jsonLd.push({
     "@context": "https://schema.org",
@@ -62,12 +90,13 @@ if (guide.data.faq && guide.data.faq.length > 0) {
 ---
 
 <Base
-  title={guide.data.title}
+  title={head.title}
   description={guide.data.description}
   type="article"
   published={guide.data.published}
   modified={guide.data.lastVerified}
   jsonLd={jsonLd}
+  siteSuffix={head.siteSuffix}
 >
   <article class="prose">
     <p class="crumbs">

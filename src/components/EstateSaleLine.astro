@@ -18,7 +18,11 @@ const sale = estateSalePublic();
       {sale.phone ? (
         <>
           {" "}
-          (<a href={`tel:${sale.phone.replace(/[^\d+]/g, "")}`}>{sale.phone}</a>)
+          (
+          <a href={sale.tel}>call {sale.phone}</a>
+          {" or "}
+          <a href={sale.sms}>text {sale.phone}</a>
+          )
         </>
       ) : null}
       .

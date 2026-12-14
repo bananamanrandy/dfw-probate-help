@@ -28,7 +28,8 @@ const description =
         </p>
       ) : (
         <p>
-          The contact page is a mailto link to {siteConfig.contact.email}. The message stays in your email program. It is not submitted to this site. A form embed can be added later in <code>leadFormEmbedUrl</code>. This page should be updated when that happens.
+          The contact page links to {siteConfig.contact.email}
+          {siteConfig.contact.phone ? ` and to call and text links for ${siteConfig.contact.phone}` : ""}. Those links open your own email, phone, or texting app. The message is not submitted to this site. A form embed can be added later in <code>leadFormEmbedUrl</code>. This page should be updated when that happens.
         </p>
       )
     }

@@ -1,0 +1,23 @@
+---
+import { siteConfig, contactPhone } from "../../site.config.mjs";
+
+const email = siteConfig.contact.email;
+const phone = contactPhone();
+const subject = encodeURIComponent(siteConfig.name);
+---
+
+<div class="contact-actions">
+  <a class="button" href={`mailto:${email}?subject=${subject}`}>Email {email}</a>
+  {
+    phone && (
+      <>
+        <a class="button" href={phone.tel}>
+          Call {phone.display}
+        </a>
+        <a class="button" href={phone.sms}>
+          Text {phone.display}
+        </a>
+      </>
+    )
+  }
+</div>

@@ -1,14 +1,14 @@
 ---
 import Base from "../layouts/Base.astro";
 import Sources from "../components/Sources.astro";
+import ContactActions from "../components/ContactActions.astro";
 import { siteConfig, leadFormUrl } from "../../site.config.mjs";
 import { formatDate } from "../lib/format";
 
 const verified = new Date("2026-12-07T00:00:00Z");
-const email = siteConfig.contact.email;
 const form = leadFormUrl();
 const description =
-  "Write DFW Probate Help about an inherited house. The page shows an email link until a form embed is configured.";
+  "Email, call, or text DFW Probate Help about an inherited house. The page does not store messages.";
 ---
 
 <Base title="Contact" description={description}>
@@ -27,10 +27,8 @@ const description =
         <iframe class="cta" src={form} title="Contact form" loading="lazy" style="width:100%;min-height:28rem;border:1px solid var(--line);background:white;"></iframe>
       ) : (
         <>
-          <p>
-            <a href={`mailto:${email}?subject=${encodeURIComponent(siteConfig.name)}`}>{email}</a>
-          </p>
-          <p>This page does not store messages. The email link opens your own mail program.</p>
+          <ContactActions />
+          <p>This page does not store messages. Email, call, and text open your own apps.</p>
         </>
       )
     }

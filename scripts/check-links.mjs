@@ -95,6 +95,7 @@ for (const file of htmlFiles) {
     if (
       href.startsWith("mailto:") ||
       href.startsWith("tel:") ||
+      href.startsWith("sms:") ||
       href.startsWith("http://") ||
       href.startsWith("https://") ||
       href.startsWith("#") ||

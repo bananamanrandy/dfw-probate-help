@@ -29,9 +29,9 @@ The site URL and the `/dfw-probate-help` base path live in `site.config.mjs`. To
 
 - Elisa Dees, a licensed Texas REALTOR with BK Real Estate TX, can list the house.
 - Josh Dees, with North Texas Homebuyers, can buy a house as-is or make a local introduction. He is not a licensed agent and does not give legal or brokerage advice.
-- `estateSale.name`, `estateSale.url`, and `estateSale.phone` stay empty until the estate sale company is known. The site does not print a company until the name is set.
-- `contact.email` is `prop.dees@gmail.com`. `leadFormEmbedUrl` stays empty until a form embed exists. While it is empty, Contact and the end-of-guide note are mailto links.
+- `estateSale` names the estate sale company. The site does not print a company until `estateSale.name` is set.
+- `contact.email` is `prop.dees@gmail.com`. `contact.phone` is optional. `leadFormEmbedUrl` stays empty until a form embed exists. While it is empty, Contact and the end-of-guide note show email, call, and text links.
 
 There are no affiliate links and no ad slots.
 
-The footer of every page links to the Texas Real Estate Commission Information About Brokerage Services form and the Consumer Protection Notice, and names the brokerage. `trec.iabsFilledPdfUrl` is blank until a completed IABS PDF is available. Until then the footer uses TREC's blank form.
+The footer of every page links to the Texas Real Estate Commission Information About Brokerage Services form and the Consumer Protection Notice, and names the brokerage. `trec.iabsFilledPdfUrl` is the completed PDF. While it is empty, the footer uses TREC's blank form.
